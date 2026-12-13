@@ -22,7 +22,7 @@ $maxVal = 0; foreach ($byRoom as $b) { $maxVal = max($maxVal, (float)$b['val']);
   <div class="hero-text">
     <div class="hero-kicker">Hello, <?= e($_SESSION['user_name']) ?> &#128075;</div>
     <h2>Welcome to the Budget Friendly Smart Home Inventory Manager System</h2>
-    <p>Know what you have, refill before you run out, and stay inside your monthly budget.</p>
+    <p>Track what you have, refill before you run out, and stay inside your monthly budget.</p>
     <div class="hero-actions">
       <a class="btn light" href="item_form.php">+ Add item</a>
       <a class="btn ghost" href="expenses.php">+ Add expense</a>

@@ -98,7 +98,19 @@ require __DIR__ . '/includes/header.php';
       <?php foreach ($cats as $c): ?><option value="<?= $c['id'] ?>" <?= $f['category_id'] == $c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option><?php endforeach; ?></select></div>
     <div><label>Quantity (whole number)</label><input type="number" name="quantity" min="0" required value="<?= e($f['quantity']) ?>"></div>
     <div><label>Low-stock alert level</label><input type="number" name="min_quantity" min="0" required value="<?= e($f['min_quantity']) ?>"><small class="muted">When quantity falls to this number or below, the item shows as LOW STOCK (time to buy more). Example: rice 5 kg, alert at 2.</small></div>
-    <div><label>Unit (pick or type your own)</label><input name="unit" list="unit-list" maxlength="30" value="<?= e($f['unit']) ?>"><datalist id="unit-list"><option value="kg"><option value="g"><option value="ltr"><option value="ml"><option value="dozen"><option value="pcs"><option value="packet"><option value="box"><option value="bottle"><option value="pair"></datalist><small class="muted">kg for rice, ltr for milk, dozen for bananas, pcs for bulbs...</small></div>
+    <div><label>Unit</label><select name="unit" id="unit">
+      <?php foreach (array_unique(['pcs','kg','g','ltr','ml','dozen','packet','box','bottle','pair', $f['unit']]) as $un): ?>
+        <option <?= $f['unit'] === $un ? 'selected' : '' ?>><?= e($un) ?></option>
+      <?php endforeach; ?></select></div>
+    <script>
+    document.querySelector('[name=item_name]').addEventListener('input', function () {
+      var n = this.value.toLowerCase(), u = 'pcs';
+      if (/\b(rice|chawal|atta|wheat|dal|sugar)\b/.test(n)) u = 'kg';
+      else if (/\b(milk|doodh|oil|tel)\b/.test(n)) u = 'ltr';
+      else if (/\b(bananas?|kela|kele|eggs?|anda|ande)\b/.test(n)) u = 'dozen';
+      document.getElementById('unit').value = u;
+    });
+    </script>
     <div><label>Unit price</label><input type="number" step="0.01" min="0" name="unit_price" required value="<?= e($f['unit_price']) ?>"></div>
     <div><label>Purchase date</label><input type="date" name="purchase_date" value="<?= e($f['purchase_date']) ?>"></div>
     <div><label>Warranty expiry</label><input type="date" name="warranty_expiry" value="<?= e($f['warranty_expiry']) ?>"></div>

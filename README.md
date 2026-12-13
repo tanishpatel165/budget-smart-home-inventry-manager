@@ -1,3 +1,5 @@
+📄 [Project Report (PDF)](Project_Report.pdf)
+
 # Budget Smart Home Inventory Manager
 
 Core PHP + MySQL project. Track home items, rooms, categories, expenses, monthly budgets and a shopping list.

@@ -43,7 +43,7 @@ CREATE TABLE `budgets` (
   KEY `fk_budgets_category` (`category_id`),
   CONSTRAINT `fk_budgets_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_budgets_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -52,6 +52,7 @@ CREATE TABLE `budgets` (
 
 LOCK TABLES `budgets` WRITE;
 /*!40000 ALTER TABLE `budgets` DISABLE KEYS */;
+INSERT INTO `budgets` VALUES (1,1,1,'2026-12',5000.00,'2026-12-13 14:28:59','2026-12-13 14:28:59'),(2,1,2,'2026-12',50000.00,'2026-12-13 14:36:54','2026-12-13 14:36:54'),(3,1,3,'2026-12',2000.00,'2026-12-13 15:17:47','2026-12-13 15:17:47'),(4,1,4,'2026-12',3000.00,'2026-12-13 15:18:30','2026-12-13 15:18:30');
 /*!40000 ALTER TABLE `budgets` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -108,7 +109,7 @@ CREATE TABLE `expenses` (
   CONSTRAINT `fk_expenses_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_expenses_item` FOREIGN KEY (`item_id`) REFERENCES `inventory_items` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_expenses_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -117,6 +118,7 @@ CREATE TABLE `expenses` (
 
 LOCK TABLES `expenses` WRITE;
 /*!40000 ALTER TABLE `expenses` DISABLE KEYS */;
+INSERT INTO `expenses` VALUES (1,1,1,2,'Aata',150.00,'2026-12-13',NULL,'2026-12-13 14:30:22'),(2,1,5,3,'Pillow',100.00,'2026-12-13','for Better Sleep','2026-12-13 14:34:23'),(3,1,2,4,'Television',15000.00,'2026-12-13','Sony Ki LED TV','2026-12-13 14:37:43'),(4,1,1,5,'Soap',100.00,'2026-12-13',NULL,'2026-12-13 15:16:50'),(5,1,5,7,'Cotton mattress',400.00,'2026-12-13',NULL,'2026-12-13 15:23:54');
 /*!40000 ALTER TABLE `expenses` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -154,7 +156,7 @@ CREATE TABLE `inventory_items` (
   CONSTRAINT `fk_items_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_items_room` FOREIGN KEY (`room_id`) REFERENCES `rooms` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_items_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -163,7 +165,7 @@ CREATE TABLE `inventory_items` (
 
 LOCK TABLES `inventory_items` WRITE;
 /*!40000 ALTER TABLE `inventory_items` DISABLE KEYS */;
-INSERT INTO `inventory_items` VALUES (1,1,1,1,'Rice',1,1,'pcs',0.00,NULL,NULL,NULL,NULL,NULL,'2026-12-11 05:10:31','2026-12-11 05:10:31');
+INSERT INTO `inventory_items` VALUES (2,1,1,1,'aata',5,1,'kg',30.00,'2026-12-13',NULL,'2027-02-01',NULL,NULL,'2026-12-13 14:25:05','2026-12-13 14:28:29'),(3,1,3,5,'pillow',1,1,'pcs',100.00,NULL,NULL,NULL,NULL,NULL,'2026-12-13 14:33:38','2026-12-13 14:33:38'),(4,1,2,2,'Television',1,1,'pcs',15000.00,'2026-12-13','2027-12-13',NULL,NULL,NULL,'2026-12-13 14:36:13','2026-12-13 14:36:13'),(5,1,4,1,'Soap',5,1,'pcs',20.00,'2026-12-13',NULL,NULL,NULL,NULL,'2026-12-13 15:05:57','2026-12-13 15:07:44'),(6,1,2,3,'Broom (Jhaadu)',1,1,'pcs',200.00,'2026-12-13',NULL,NULL,NULL,NULL,'2026-12-13 15:10:07','2026-12-13 15:10:07'),(7,1,13,5,'Cotton Mattress',5,1,'pcs',400.00,'2026-12-01',NULL,NULL,NULL,NULL,'2026-12-13 15:15:44','2026-12-13 15:15:44'),(8,1,1,1,'Milk',2,1,'ltr',70.00,'2026-12-13',NULL,'2026-12-15',NULL,NULL,'2026-12-13 15:21:11','2026-12-13 15:21:11');
 /*!40000 ALTER TABLE `inventory_items` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -183,7 +185,7 @@ CREATE TABLE `rooms` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_rooms_user_name` (`user_id`,`name`),
   CONSTRAINT `fk_rooms_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -192,7 +194,7 @@ CREATE TABLE `rooms` (
 
 LOCK TABLES `rooms` WRITE;
 /*!40000 ALTER TABLE `rooms` DISABLE KEYS */;
-INSERT INTO `rooms` VALUES (1,1,'Kitchen',NULL,'2026-12-11 05:08:39'),(2,1,'Living Room',NULL,'2026-12-11 05:08:39'),(3,1,'Bedroom',NULL,'2026-12-11 05:08:39'),(4,1,'Bathroom',NULL,'2026-12-11 05:08:39'),(5,1,'Garage',NULL,'2026-12-11 05:08:39'),(6,2,'Kitchen',NULL,'2026-12-12 06:25:12'),(7,2,'Living Room',NULL,'2026-12-12 06:25:13'),(8,2,'Bedroom',NULL,'2026-12-12 06:25:13'),(9,2,'Bathroom',NULL,'2026-12-12 06:25:13'),(10,2,'Garage',NULL,'2026-12-12 06:25:13');
+INSERT INTO `rooms` VALUES (1,1,'Kitchen',NULL,'2026-12-11 05:08:39'),(2,1,'Living Room',NULL,'2026-12-11 05:08:39'),(3,1,'Bedroom',NULL,'2026-12-11 05:08:39'),(4,1,'Bathroom',NULL,'2026-12-11 05:08:39'),(5,1,'Garage',NULL,'2026-12-11 05:08:39'),(6,2,'Kitchen',NULL,'2026-12-12 06:25:12'),(7,2,'Living Room',NULL,'2026-12-12 06:25:13'),(8,2,'Bedroom',NULL,'2026-12-12 06:25:13'),(9,2,'Bathroom',NULL,'2026-12-12 06:25:13'),(10,2,'Garage',NULL,'2026-12-12 06:25:13'),(11,1,'Godown',NULL,'2026-12-13 14:26:12'),(13,1,'Store Room',NULL,'2026-12-13 14:26:57');
 /*!40000 ALTER TABLE `rooms` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -220,7 +222,7 @@ CREATE TABLE `shopping_list` (
   CONSTRAINT `fk_shopping_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_shopping_item` FOREIGN KEY (`item_id`) REFERENCES `inventory_items` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_shopping_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -229,6 +231,7 @@ CREATE TABLE `shopping_list` (
 
 LOCK TABLES `shopping_list` WRITE;
 /*!40000 ALTER TABLE `shopping_list` DISABLE KEYS */;
+INSERT INTO `shopping_list` VALUES (4,1,NULL,1,'Aata',5,30.00,1,'2026-12-13 14:41:11'),(5,1,NULL,1,'Rice',1,60.00,1,'2026-12-13 14:41:58'),(6,1,NULL,1,'Moong Dal',2,70.00,0,'2026-12-13 14:42:21'),(7,1,NULL,1,'Soap',5,100.00,0,'2026-12-13 15:22:20');
 /*!40000 ALTER TABLE `shopping_list` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -270,4 +273,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-13 19:04:08
+-- Dump completed on 2026-12-13 21:26:46
